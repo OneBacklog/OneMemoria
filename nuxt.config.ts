@@ -52,7 +52,9 @@ export default defineNuxtConfig({
       ],
     },
     workbox: {
-      navigateFallback: null,
+      // Off: pages are rendered per session. It must be '' because @vite-pwa/nuxt replaces null with '/'
+      // in development, and then serves a saved copy of '/' (e.g. the login redirect) on every refresh.
+      navigateFallback: '',
       globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
       disableDevLogs: true,
       navigationPreload: false,
