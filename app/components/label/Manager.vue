@@ -1,7 +1,7 @@
 <template>
   <UiModal
     label="Manage Labels"
-    panel-class="bg-surface border rounded-xl shadow-2xl w-full max-w-sm p-4"
+    panel-class="bg-surface rounded-xl shadow-2xl w-full max-w-sm p-4"
     @close="onEscape"
   >
     <LabelCreateForm class="gap-2 mb-4" autofocus />

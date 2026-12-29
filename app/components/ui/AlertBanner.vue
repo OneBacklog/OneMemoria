@@ -17,8 +17,8 @@ const props = withDefaults(defineProps<{
 }>(), { variant: 'warning' })
 
 const variantClasses = computed(() => ({
-  'bg-danger/12 border border-danger/40 text-danger': props.variant === 'error',
-  'bg-warning/12 border border-warning/40 text-warning': props.variant === 'warning',
-  'bg-info/12 border border-info/40 text-info': props.variant === 'info',
+  'bg-danger/12 text-danger': props.variant === 'error',
+  'bg-warning/12 text-warning': props.variant === 'warning',
+  'bg-info/12 text-info': props.variant === 'info',
 }))
 </script>

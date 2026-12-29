@@ -1,7 +1,7 @@
 <template>
   <div class="w-full mx-auto mb-6 max-w-[600px]">
     <!-- "Take a note..." collapsed bar (always visible) -->
-    <div class="flex items-center gap-3 bg-surface border rounded-xl shadow-sm transition-colors hover:border-primary focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/25">
+    <div class="flex items-center gap-3 bg-surface rounded-xl shadow-sm transition-colors hover:bg-overlay focus-within:ring-2 focus-within:ring-primary">
       <button
         type="button"
         class="flex-1 text-left px-4 py-3 text-secondary text-sm cursor-text outline-none"

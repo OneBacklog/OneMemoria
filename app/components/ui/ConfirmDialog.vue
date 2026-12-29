@@ -4,7 +4,7 @@
     layer="top"
     :labelledby="titleId"
     backdrop-class="bg-background/80"
-    panel-class="bg-surface border rounded-xl p-6 w-full max-w-sm shadow-2xl"
+    panel-class="bg-surface rounded-xl p-6 w-full max-w-sm shadow-2xl"
     @close="emit('cancel')"
   >
     <h2 :id="titleId" class="text-base font-semibold text-foreground mb-2">{{ title }}</h2>

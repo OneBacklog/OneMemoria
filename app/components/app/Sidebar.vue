@@ -13,7 +13,7 @@
     <!-- Sidebar — a slide-in drawer on small screens, always visible with a toggling width from md up -->
     <aside
       id="app-sidebar"
-      class="fixed top-0 left-0 bottom-0 z-30 bg-surface border-r flex flex-col overflow-hidden pt-16"
+      class="fixed top-0 left-0 bottom-0 z-30 bg-surface flex flex-col overflow-hidden pt-16"
       :class="[asideCls, animated ? 'transition-[width,translate,visibility] duration-300 ease-in-out' : '']"
     >
       <!-- Fixed nav items (never scroll) -->
@@ -26,7 +26,7 @@
         </NuxtLink>
 
         <!-- Divider -->
-        <div class="border-t my-2 mx-3" />
+        <div class="border-t border-foreground/15 my-2 mx-3" />
 
         <!-- Manage Labels -->
         <button type="button" class="nav-link w-full" @click="showLabelManager = true">

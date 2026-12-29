@@ -10,7 +10,7 @@
       <button
         v-if="mode === 'trash' && notes.length > 0 && searchResults === null"
         type="button"
-        class="btn flex-shrink-0 border border-danger text-danger hover:bg-danger-fill hover:text-foreground"
+        class="btn flex-shrink-0 text-danger hover:bg-danger/12"
         @click="confirmingEmpty = true"
       >
         Delete All

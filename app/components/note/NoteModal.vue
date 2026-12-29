@@ -3,7 +3,7 @@
     :labelledby="readonly && note ? titleId : undefined"
     :label="readonly && note ? undefined : (note ? 'Edit Note' : 'New Note')"
     backdrop-class="bg-background/80 py-8 overflow-y-auto"
-    panel-class="w-full max-w-xl rounded-xl shadow-2xl border bg-surface my-auto"
+    panel-class="w-full max-w-xl rounded-xl shadow-2xl bg-surface my-auto"
     @close="handleClose"
   >
     <NoteReadonlyView

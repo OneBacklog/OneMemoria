@@ -4,7 +4,7 @@
       v-for="key in keys"
       :key="key"
       type="button"
-      class="w-full min-w-0 aspect-square rounded-full border bg-surface text-foreground text-base font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed hover:border-primary flex items-center justify-center leading-none select-none appearance-none overflow-hidden p-1.5 active:scale-[0.94] active:bg-overlay"
+      class="w-full min-w-0 aspect-square rounded-full bg-surface text-foreground text-base font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed hover:bg-overlay flex items-center justify-center leading-none select-none appearance-none overflow-hidden p-1.5 active:scale-[0.94] active:bg-overlay"
       :class="{
         'col-start-2': key === '0',
         'col-start-3': key === 'backspace',

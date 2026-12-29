@@ -1,8 +1,8 @@
 <template>
   <form class="relative flex-1 w-full" role="search" @submit.prevent="submit">
     <div
-      class="flex items-center bg-background border rounded-xl overflow-hidden transition-colors"
-      :class="focused ? 'border-primary ring-3 ring-primary/25' : ''"
+      class="flex items-center bg-background rounded-xl overflow-hidden transition-shadow"
+      :class="focused ? 'ring-2 ring-primary' : ''"
     >
       <!-- Search icon / submit button -->
       <button

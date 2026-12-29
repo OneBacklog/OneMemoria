@@ -1,6 +1,6 @@
 <template>
   <div
-    class="note-card group relative rounded-xl border bg-surface cursor-pointer select-none transition duration-150 hover:shadow-lg hover:border-primary"
+    class="note-card group relative rounded-xl bg-surface cursor-pointer select-none transition duration-150 hover:shadow-lg hover:bg-overlay"
     tabindex="0"
     :aria-label="`Open note: ${note.title}`"
     @click="$emit('open', note)"
@@ -8,13 +8,13 @@
     @keydown.space.self.prevent="$emit('open', note)"
     @contextmenu.prevent="onContextMenu"
   >
-    <!-- Image attachments preview — bleeds past card border for immersive look -->
+    <!-- Image attachments preview -->
     <AttachmentImageGrid
       v-if="imageAttachments.length > 0"
       :attachments="imageAttachments"
       :on-delete="deleteAtt"
       :max-visible="4"
-      class="-mx-px -mt-px rounded-t-xl overflow-hidden"
+      class="rounded-t-xl overflow-hidden"
       @click.stop
     />
 
@@ -140,7 +140,7 @@ const onLabelUpdate = async (ids: string[]) => {
 @reference "../../assets/css/main.css";
 
 .card-menu-btn {
-  @apply absolute top-2 right-2 w-8 h-8 flex items-center justify-center rounded-full bg-overlay text-foreground shadow
+  @apply absolute top-2 right-2 w-8 h-8 flex items-center justify-center rounded-full bg-background/80 text-foreground
     transition-opacity opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100;
 }
 </style>

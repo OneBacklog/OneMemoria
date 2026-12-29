@@ -3,7 +3,7 @@
     <AttachmentImageGrid
       v-if="imageAttachments.length > 0"
       :attachments="imageAttachments"
-      class="-mx-px -mt-px rounded-t-xl overflow-hidden"
+      class="rounded-t-xl overflow-hidden"
     />
 
     <div class="p-4">

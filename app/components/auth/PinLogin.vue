@@ -15,9 +15,9 @@
         autocomplete="one-time-code"
         :disabled="loading || cooldown > 0"
         :input-class="{
-          'border-danger animate-shake': shake,
-          'border-warning opacity-60': cooldown > 0 && !shake,
-          'border-border focus:border-primary focus:ring-3 focus:ring-primary/25': !shake && cooldown === 0,
+          'ring-2 ring-danger animate-shake': shake,
+          'ring-2 ring-warning opacity-60': cooldown > 0 && !shake,
+          'focus:ring-2 focus:ring-primary': !shake && cooldown === 0,
           'cursor-not-allowed': loading || cooldown > 0,
         }"
         @input="onInput"
@@ -37,8 +37,8 @@
         <span
           v-for="idx in OTP_LENGTH"
           :key="idx"
-          class="w-[1rem] h-[1rem] rounded-full border-2"
-          :class="idx <= code.length ? 'bg-primary border-primary' : 'border-border'"
+          class="w-[1rem] h-[1rem] rounded-full"
+          :class="idx <= code.length ? 'bg-primary' : 'bg-border'"
         />
       </div>
 

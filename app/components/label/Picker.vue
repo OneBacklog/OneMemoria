@@ -1,7 +1,7 @@
 <template>
   <UiModal
     label="Set Labels"
-    panel-class="bg-surface rounded-xl shadow-xl border p-4 w-80 max-h-[90vh] overflow-y-auto"
+    panel-class="bg-surface rounded-xl shadow-xl p-4 w-80 max-h-[90vh] overflow-y-auto"
     @close="$emit('close')"
   >
     <label :for="searchId" class="sr-only">Search Labels</label>

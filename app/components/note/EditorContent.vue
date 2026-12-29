@@ -4,7 +4,7 @@
     <AttachmentImageGrid
       v-if="imageAttachments.length > 0"
       :attachments="imageAttachments"
-      class="-mx-px -mt-px rounded-t-xl overflow-hidden"
+      class="rounded-t-xl overflow-hidden"
       deletable
       :on-delete="deleteAtt"
       @delete="deleteAtt"
@@ -13,7 +13,6 @@
     <!-- Pending image previews -->
     <NoteEditorPendingImages
       :files="pendingImageFiles"
-      :class="imageAttachments.length === 0 ? '-mx-px -mt-px' : ''"
       @remove="removePendingFile"
     />
 
@@ -79,7 +78,7 @@
           <span>{{ file.name }}</span>
           <button
             type="button"
-            class="ml-1 text-secondary hover:text-danger transition-colors"
+            class="ml-1 text-secondary hover:text-foreground transition-colors"
             :aria-label="`Remove ${file.name}`"
             @click.stop="removePendingFile(file)"
           >

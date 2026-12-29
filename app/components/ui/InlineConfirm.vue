@@ -17,7 +17,8 @@
       </button>
       <button
         type="button"
-        class="btn btn-danger px-3 py-1 text-xs rounded-full"
+        class="btn px-3 py-1 text-xs rounded-full"
+        :class="permanent ? 'btn-danger' : 'btn-primary'"
         @click.stop="emit('confirm')"
       >
         {{ confirmLabel }}
@@ -28,7 +29,7 @@
 
 <script setup lang="ts">
 // Small confirmation overlay shown on top of an image tile.
-defineProps<{ message: string; confirmLabel: string }>()
+defineProps<{ message: string; confirmLabel: string; permanent?: boolean }>()
 const emit = defineEmits<{ confirm: []; cancel: [] }>()
 
 const cancelButton = ref<HTMLButtonElement>()

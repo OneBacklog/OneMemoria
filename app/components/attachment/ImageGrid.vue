@@ -34,6 +34,7 @@
         title="Delete"
         message="Delete Image?"
         confirm-label="Delete"
+        permanent
         @confirm="emit('delete', att.id)"
       />
     </li>

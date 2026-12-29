@@ -17,7 +17,7 @@
           ref="menuEl"
           role="menu"
           aria-label="Note actions"
-          class="fixed z-50 min-w-[180px] bg-overlay border rounded-xl shadow-xl py-1 origin-top-left"
+          class="fixed z-50 min-w-[180px] bg-overlay rounded-xl shadow-xl py-1 origin-top-left"
           :style="{ top: `${y}px`, left: `${x}px` }"
           @click.stop
           @keydown="onMenuKeydown"
@@ -34,12 +34,12 @@
             <UiIcon name="tag" class="ctx-icon" />
             Set Labels
           </button>
-          <div class="my-1 border-t" role="separator" />
+          <div class="my-1 border-t border-foreground/15" role="separator" />
           <button type="button" role="menuitem" class="ctx-item" @click="select(() => emit('archive'))">
             <UiIcon name="archive" class="ctx-icon" />
             Archive
           </button>
-          <button type="button" role="menuitem" class="ctx-item ctx-danger" @click="select(() => emit('trash'))">
+          <button type="button" role="menuitem" class="ctx-item" @click="select(() => emit('trash'))">
             <UiIcon name="trash" class="ctx-icon" />
             Trash
           </button>
@@ -135,9 +135,5 @@ defineExpose({ open, openAt })
 }
 .ctx-icon {
   @apply w-4 h-4 flex-shrink-0 text-secondary;
-}
-.ctx-danger,
-.ctx-danger .ctx-icon {
-  @apply text-danger;
 }
 </style>

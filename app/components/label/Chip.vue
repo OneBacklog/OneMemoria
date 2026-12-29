@@ -1,5 +1,5 @@
 <template>
-  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs bg-primary/10 text-primary">
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-primary-fill text-foreground">
     {{ label.name }}
   </span>
 </template>
