@@ -15,10 +15,10 @@ RUN npm prune --omit=dev
 FROM node:24-slim AS production
 WORKDIR /app
 ENV NODE_ENV=production
-LABEL org.opencontainers.image.title="OneArctic" \
+LABEL org.opencontainers.image.title="OneMemoria" \
   org.opencontainers.image.description="Personal Note-Taking App" \
   org.opencontainers.image.authors="Irfan Fadilah <hello@irfanfadilah.com>" \
-  org.opencontainers.image.source="https://github.com/OneBacklog/OneArctic" \
+  org.opencontainers.image.source="https://github.com/OneBacklog/OneMemoria" \
   org.opencontainers.image.licenses="AGPL-3.0-only"
 
 RUN mkdir -p /app/data/db /app/data/files && chown -R node:node /app/data

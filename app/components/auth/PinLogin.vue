@@ -4,7 +4,7 @@
       <div class="w-16 h-16 mx-auto mb-4">
         <img src="/icon.svg" alt="" class="w-16 h-16">
       </div>
-      <h1 class="text-2xl font-semibold text-nord-snow">OneArctic</h1>
+      <h1 class="text-2xl font-semibold text-nord-snow">OneMemoria</h1>
       <p class="text-nord-frost mt-2 text-sm">Enter OTP to Continue</p>
     </div>
 

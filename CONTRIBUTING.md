@@ -1,10 +1,10 @@
-# Contributing to OneArctic
+# Contributing to OneMemoria
 
 Thanks for your interest in contributing! Bug reports, feature ideas and pull requests are all welcome.
 
 ## Reporting Bugs and Requesting Features
 
-- Search [existing issues](https://github.com/OneBacklog/OneArctic/issues) first.
+- Search [existing issues](https://github.com/OneBacklog/OneMemoria/issues) first.
 - Use the issue templates and include your version (image tag or commit) and steps to reproduce.
 - For security issues, follow [SECURITY.md](./SECURITY.md) instead of opening a public issue.
 

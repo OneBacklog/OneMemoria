@@ -6,7 +6,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'OneArctic',
+      title: 'OneMemoria',
       link: [{ rel: 'manifest', href: '/manifest.json' }],
     },
   },
@@ -37,8 +37,8 @@ export default defineNuxtConfig({
     registerType: 'autoUpdate',
     manifestFilename: 'manifest.json',
     manifest: {
-      name: 'OneArctic Note',
-      short_name: 'OneArctic',
+      name: 'OneMemoria',
+      short_name: 'OneMemoria',
       description: 'Personal Note-Taking App',
       theme_color: '#3B4252',
       background_color: '#3B4252',

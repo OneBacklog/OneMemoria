@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-Only the latest release receives security fixes. Please make sure you are running the latest image (`ghcr.io/onebacklog/onearctic:latest`) before reporting.
+Only the latest release receives security fixes. Please make sure you are running the latest image (`ghcr.io/onebacklog/onememoria:latest`) before reporting.
 
 ## Reporting a Vulnerability
 
@@ -18,7 +18,7 @@ You should receive a reply within 7 days. Once the issue is confirmed, a fix wil
 
 ## Scope
 
-OneArctic is a self-hosted, single-user app. Reports are especially welcome for:
+OneMemoria is a self-hosted, single-user app. Reports are especially welcome for:
 
 - Authentication or session bypass
 - Access to notes or attachments without a valid session

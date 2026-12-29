@@ -14,7 +14,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 // Runs the production build against a throwaway database. Search tests need a Meilisearch
 // instance: set MEILISEARCH_TEST_HOST (and MEILISEARCH_TEST_KEY) to enable them.
-const dataDir = mkdtempSync(join(tmpdir(), 'onearctic-e2e-'))
+const dataDir = mkdtempSync(join(tmpdir(), 'onememoria-e2e-'))
 const DATABASE_PATH = join(dataDir, 'db', 'test.db')
 const JWT_SECRET = 'e2e-test-secret-'.repeat(3)
 const MEILISEARCH_HOST = process.env.MEILISEARCH_TEST_HOST

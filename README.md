@@ -1,9 +1,9 @@
-# OneArctic
+# OneMemoria
 
-[![CI](https://github.com/OneBacklog/OneArctic/actions/workflows/ci.yaml/badge.svg)](https://github.com/OneBacklog/OneArctic/actions/workflows/ci.yaml)
+[![CI](https://github.com/OneBacklog/OneMemoria/actions/workflows/ci.yaml/badge.svg)](https://github.com/OneBacklog/OneMemoria/actions/workflows/ci.yaml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](./LICENSE)
 
-OneArctic is a self-hosted and single-user Google Keep-style note app. Built with Nuxt, SQLite, and Meilisearch.
+OneMemoria is a self-hosted and single-user Google Keep-style note app. Built with Nuxt, SQLite, and Meilisearch.
 
 ## Features
 
@@ -30,8 +30,8 @@ TBA
 1. Clone the repo:
 
 ```bash
-git clone https://github.com/OneBacklog/OneArctic
-cd OneArctic
+git clone https://github.com/OneBacklog/OneMemoria
+cd OneMemoria
 ```
 
 2. Generate secrets and create data folders (run it as your normal user, not with `sudo`):
@@ -104,7 +104,7 @@ Everything lives in `data/`, so a backup is a copy of that directory. Stop the a
 
 ```bash
 docker compose stop app
-tar czf onearctic-backup-$(date +%F).tar.gz data/
+tar czf onememoria-backup-$(date +%F).tar.gz data/
 docker compose start app
 ```
 
@@ -117,10 +117,17 @@ docker compose pull
 docker compose up -d
 ```
 
+### Upgrading from OneArctic
+
+OneMemoria was previously named OneArctic. To upgrade an existing installation:
+
+- Use the new image name, `ghcr.io/onebacklog/onememoria`, in your compose file.
+- Keep the `DATABASE_PATH` in your `.env` as it is (e.g. `/app/data/db/onearctic.db`). Only the default for new installations changed, and pointing it at the new name would start with an empty database.
+
 ## Contributing
 
 See [DEVELOPMENT.md](./DEVELOPMENT.md) for local setup and [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines. Please report security issues privately as described in [SECURITY.md](./SECURITY.md).
 
 ## License
 
-OneArctic is licensed under the [GNU Affero General Public License v3.0](./LICENSE).
+OneMemoria is licensed under the [GNU Affero General Public License v3.0](./LICENSE).

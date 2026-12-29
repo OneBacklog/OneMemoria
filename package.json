@@ -1,16 +1,16 @@
 {
-  "name": "onearctic",
+  "name": "onememoria",
   "version": "3.0.0",
   "description": "Self-hosted, single-user Google Keep-style note app built with Nuxt, SQLite and Meilisearch",
   "license": "AGPL-3.0-only",
   "author": "Irfan Fadilah <hello@irfanfadilah.com>",
-  "homepage": "https://github.com/OneBacklog/OneArctic#readme",
+  "homepage": "https://github.com/OneBacklog/OneMemoria#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OneBacklog/OneArctic.git"
+    "url": "git+https://github.com/OneBacklog/OneMemoria.git"
   },
   "bugs": {
-    "url": "https://github.com/OneBacklog/OneArctic/issues"
+    "url": "https://github.com/OneBacklog/OneMemoria/issues"
   },
   "type": "module",
   "private": true,

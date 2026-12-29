@@ -6,7 +6,7 @@ set -e
 # the owner of the database folder is used, falling back to 1000 if Docker created it as root.
 # WRITABLE_DIRS lists extra directories the app must be able to write to (used in development).
 if [ "$(id -u)" = "0" ]; then
-  db_dir="$(dirname "${DATABASE_PATH:-/app/data/db/onearctic.db}")"
+  db_dir="$(dirname "${DATABASE_PATH:-/app/data/db/onememoria.db}")"
   files_dir="${FILES_PATH:-/app/data/files}"
   mkdir -p "$db_dir" "$files_dir"
 
