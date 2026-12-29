@@ -7,7 +7,13 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'OneMemoria',
-      link: [{ rel: 'manifest', href: '/manifest.json' }],
+      meta: [{ name: 'theme-color', content: '#3b4252' }],
+      link: [
+        { rel: 'manifest', href: '/manifest.json' },
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', href: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
     },
   },
 
@@ -40,14 +46,15 @@ export default defineNuxtConfig({
       name: 'OneMemoria',
       short_name: 'OneMemoria',
       description: 'Personal Note-Taking App',
-      theme_color: '#3B4252',
-      background_color: '#3B4252',
+      theme_color: '#3b4252',
+      background_color: '#2e3440',
       display: 'standalone',
       start_url: '/',
       orientation: 'portrait',
       icons: [
+        { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
         { src: '/icon.png', sizes: '512x512', type: 'image/png' },
-        { src: '/icon.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        { src: '/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
       ],
     },
     workbox: {
