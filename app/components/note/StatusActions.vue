@@ -7,7 +7,7 @@
       aria-label="Restore"
       @click.stop="run(status === 'archived' ? unarchiveNote : restoreNote)"
     >
-      <UiIcon name="restore" class="w-5 h-5" />
+      <UiIcon name="undo" class="w-5 h-5" />
     </button>
     <button
       v-if="status === 'archived'"
