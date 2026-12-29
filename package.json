@@ -1,6 +1,6 @@
 {
   "name": "onememoria",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Self-hosted, single-user Google Keep-style note app built with Nuxt, SQLite and Meilisearch",
   "license": "AGPL-3.0-only",
   "author": "Irfan Fadilah <hello@irfanfadilah.com>",

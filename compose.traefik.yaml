@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/onebacklog/onememoria:3
+    image: ghcr.io/onebacklog/onememoria:4
     environment:
       - NODE_ENV=production
       - COOKIE_SECURE=${COOKIE_SECURE}
@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.onememoria.entrypoints=websecure"
 
   setup-auth:
-    image: ghcr.io/onebacklog/onememoria:3
+    image: ghcr.io/onebacklog/onememoria:4
     profiles: [tools]
     environment:
       - DATABASE_PATH=${DATABASE_PATH}
