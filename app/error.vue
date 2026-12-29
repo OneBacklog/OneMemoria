@@ -1,13 +1,13 @@
 <template>
   <div
     v-if="!isUnauthorized"
-    class="min-h-screen bg-nord-snow dark:bg-nord-storm flex flex-col items-center justify-center gap-3 p-4 text-center"
+    class="min-h-screen flex flex-col items-center justify-center gap-3 p-4 text-center"
   >
-    <p class="text-5xl font-bold text-nord-aurora">{{ error?.statusCode ?? 500 }}</p>
-    <p class="text-nord-slate dark:text-nord-frost">{{ message }}</p>
+    <p class="text-5xl font-bold text-primary">{{ error?.statusCode ?? 500 }}</p>
+    <p class="text-secondary">{{ message }}</p>
     <button
       type="button"
-      class="mt-4 px-4 py-2 rounded-lg bg-nord-aurora text-nord-storm text-sm font-medium hover:opacity-90 transition-opacity"
+      class="btn btn-primary mt-4"
       @click="clearError({ redirect: '/' })"
     >
       Back to Notes

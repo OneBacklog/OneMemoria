@@ -1,18 +1,18 @@
 <template>
   <form class="relative flex-1 w-full" role="search" @submit.prevent="submit">
     <div
-      class="flex items-center bg-nord-graphite rounded-xl overflow-hidden transition-all"
-      :class="focused ? 'ring-2 ring-nord-aurora' : ''"
+      class="flex items-center bg-background rounded-xl overflow-hidden transition-shadow"
+      :class="focused ? 'ring-2 ring-primary' : ''"
     >
       <!-- Search icon / submit button -->
       <button
         type="submit"
-        class="w-10 h-10 flex items-center justify-center flex-shrink-0 hover:bg-nord-slate transition-colors"
+        class="w-10 h-10 -outline-offset-2 flex items-center justify-center flex-shrink-0 hover:bg-foreground/8 transition-colors"
         :title="searching ? 'Searching…' : 'Search'"
         :aria-label="searching ? 'Searching…' : 'Search'"
       >
-        <UiIcon v-if="!searching" name="search" class="w-5 h-5 text-nord-frost" />
-        <svg v-else class="w-4 h-4 text-nord-aurora animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+        <UiIcon v-if="!searching" name="search" class="w-5 h-5 text-secondary" />
+        <svg v-else class="w-4 h-4 text-primary animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
         </svg>
@@ -24,7 +24,7 @@
         type="search"
         placeholder="Search"
         aria-label="Search Notes"
-        class="flex-1 bg-transparent px-2 py-3 text-sm text-nord-snow outline-none placeholder-nord-frost min-w-0"
+        class="flex-1 bg-transparent px-2 py-2.5 text-sm text-foreground outline-none min-w-0"
         @focus="focused = true"
         @blur="focused = false"
         @keydown.escape.prevent="clear"
@@ -34,12 +34,12 @@
       <button
         v-if="localQuery || searchResults"
         type="button"
-        class="w-10 h-10 flex items-center justify-center hover:bg-nord-slate transition-colors flex-shrink-0"
+        class="w-10 h-10 -outline-offset-2 flex items-center justify-center hover:bg-foreground/8 transition-colors flex-shrink-0"
         title="Clear Search"
         aria-label="Clear Search"
         @click="clear"
       >
-        <UiIcon name="x-mark" class="w-4 h-4 text-nord-frost" />
+        <UiIcon name="x-mark" class="w-4 h-4 text-secondary" />
       </button>
     </div>
   </form>

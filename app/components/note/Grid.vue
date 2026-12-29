@@ -20,25 +20,28 @@
         <div
           v-for="i in 10"
           :key="i"
-          class="h-48 rounded-xl bg-nord-ice dark:bg-nord-graphite animate-pulse"
+          class="h-48 rounded-xl bg-surface animate-pulse"
         />
       </div>
     </template>
   </ClientOnly>
 
-  <div v-if="notes.length === 0" role="status" class="text-center py-20 text-nord-slate dark:text-nord-frost">
+  <div v-if="notes.length === 0" role="status" class="flex flex-col items-center gap-4 py-20 text-center text-secondary">
+    <UiIcon :name="emptyIcon" class="w-16 h-16" />
     <p class="text-lg">{{ emptyMessage }}</p>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { Note, NoteStatus } from '#shared/types/notes'
+import type { IconName } from '~/utils/icons'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   notes: Note[]
   status?: NoteStatus
   emptyMessage?: string
-}>()
+  emptyIcon?: IconName
+}>(), { status: undefined, emptyMessage: '', emptyIcon: 'document' })
 
 defineEmits<{ open: [note: Note] }>()
 

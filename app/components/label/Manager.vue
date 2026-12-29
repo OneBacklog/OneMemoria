@@ -1,20 +1,20 @@
 <template>
   <UiModal
     label="Manage Labels"
-    panel-class="bg-nord-mist dark:bg-nord-obsidian rounded-2xl shadow-2xl w-full max-w-sm p-4"
+    panel-class="bg-surface rounded-xl shadow-2xl w-full max-w-xl p-4"
     @close="onEscape"
   >
     <LabelCreateForm class="gap-2 mb-4" autofocus />
 
     <!-- Labels list (draggable) -->
-    <ul class="space-y-1 max-h-72 overflow-y-auto" aria-label="Labels">
+    <ul class="space-y-1 max-h-[60vh] overflow-y-auto" aria-label="Labels">
       <li
         v-for="(label, index) in localLabels"
         :key="label.id"
         :data-drag-idx="index"
-        class="flex items-center gap-2 rounded-lg px-2 py-1 transition-colors"
-        :class="dragOverIndex === index ? 'bg-nord-aurora/20' : 'hover:bg-nord-ice dark:hover:bg-nord-graphite'"
-        draggable="true"
+        class="flex items-center gap-2 min-h-9 rounded-lg px-2 py-1 transition-colors"
+        :class="dragOverIndex === index ? 'bg-primary/12' : 'hover:bg-foreground/8'"
+        :draggable="editingId !== label.id"
         @dragstart="onDragStart(index)"
         @dragover.prevent="onDragOver(index)"
         @drop="onDrop(index)"
@@ -24,54 +24,45 @@
         <UiIcon
           v-show="editingId !== label.id"
           name="drag-handle"
-          class="w-4 h-4 text-white opacity-50 flex-shrink-0 cursor-grab active:cursor-grabbing touch-none select-none"
+          class="w-4 h-4 text-secondary flex-shrink-0 cursor-grab active:cursor-grabbing touch-none select-none"
           @touchstart.prevent="startTouchDrag(index)"
         />
 
-        <template v-if="editingId === label.id">
-          <label :for="editInputId" class="sr-only">Label Name</label>
-          <input
-            :id="editInputId"
-            ref="editInput"
-            v-model="editName"
-            :maxlength="CONSTRAINTS.LABEL_MAX_LENGTH"
-            class="flex-1 min-w-0 bg-nord-ice dark:bg-nord-graphite rounded-lg px-3 py-1 text-sm outline-none text-nord-storm dark:text-nord-snow"
-            @keydown.enter="saveEdit(label.id)"
-            @keydown.escape.prevent="editingId = null"
-          >
-          <button type="button" class="flex-shrink-0 text-nord-aurora hover:text-nord-frost text-sm font-medium px-2" @click="saveEdit(label.id)">Save</button>
-        </template>
+        <UiInlineRename
+          v-if="editingId === label.id"
+          :name="label.name"
+          label="Label Name"
+          :maxlength="CONSTRAINTS.LABEL_MAX_LENGTH"
+          @save="(name) => saveEdit(label.id, name)"
+          @cancel="editingId = null"
+        />
         <template v-else>
-          <span class="flex-1 text-sm text-nord-obsidian dark:text-nord-ice truncate">{{ label.name }}</span>
+          <span class="flex-1 text-sm text-foreground truncate">{{ label.name }}</span>
           <button
             type="button"
-            class="w-7 h-7 rounded-full hover:bg-nord-ice dark:hover:bg-nord-graphite flex items-center justify-center"
+            class="btn-icon-sm"
             :aria-label="`Rename ${label.name}`"
-            @click="startEdit(label)"
+            @click="editingId = label.id"
           >
-            <UiIcon name="pencil-square" class="w-4 h-4 text-nord-slate dark:text-nord-frost" />
+            <UiIcon name="pencil-square" class="w-4 h-4" />
           </button>
           <button
             type="button"
-            class="w-7 h-7 rounded-full hover:bg-nord-ice dark:hover:bg-nord-graphite flex items-center justify-center"
+            class="btn-icon-sm"
             :aria-label="`Delete ${label.name}`"
             @click="confirmDelete(label)"
           >
-            <UiIcon name="trash" class="w-4 h-4 text-nord-ember" />
+            <UiIcon name="trash" class="w-4 h-4 text-danger" />
           </button>
         </template>
       </li>
 
-      <li v-if="localLabels.length === 0" class="text-sm text-nord-slate dark:text-nord-frost text-center py-4">No Labels Yet</li>
+      <li v-if="localLabels.length === 0" class="text-sm text-secondary text-center py-4">No Labels Yet</li>
     </ul>
 
-    <button
-      type="button"
-      class="mt-4 w-full py-2 text-sm text-nord-slate dark:text-nord-ice hover:bg-nord-ice dark:hover:bg-nord-graphite rounded-lg transition-colors"
-      @click="$emit('close')"
-    >
-      Done
-    </button>
+    <div class="flex justify-end mt-4">
+      <button type="button" class="btn btn-ghost" @click="$emit('close')">Done</button>
+    </div>
 
     <UiConfirmDialog
       v-if="deletingLabel"
@@ -80,7 +71,7 @@
       @cancel="deletingLabel = null"
       @confirm="doDelete"
     >
-      "<span class="font-medium text-nord-obsidian dark:text-nord-ice">{{ deletingLabel.name }}</span>" will be removed from all notes. This cannot be undone.
+      "<span class="font-medium text-foreground">{{ deletingLabel.name }}</span>" will be removed from all notes. This cannot be undone.
     </UiConfirmDialog>
   </UiModal>
 </template>
@@ -92,28 +83,15 @@ const emit = defineEmits<{ close: [] }>()
 
 const { labels, renameLabel, deleteLabel, reorderLabels } = useLabels()
 
-const editInputId = useId()
-
 // Local mutable copy for drag reordering
 const localLabels = ref<Label[]>([...labels.value])
 watch(labels, (v) => { localLabels.value = [...v] }, { deep: true })
 
 const editingId = ref<string | null>(null)
-const editName = ref('')
-const editInput = ref<HTMLInputElement[]>()
 const deletingLabel = ref<Label | null>(null)
 
-const startEdit = async (label: Label) => {
-  editingId.value = label.id
-  editName.value = label.name
-  await nextTick()
-  editInput.value?.[0]?.focus()
-}
-
-const saveEdit = async (id: string) => {
-  const name = editName.value.trim()
-  if (name) await renameLabel(id, name)
-  editingId.value = null
+const saveEdit = async (id: string, name: string) => {
+  if (await renameLabel(id, name)) editingId.value = null
 }
 
 // Escape first cancels an in-progress rename, then closes the manager

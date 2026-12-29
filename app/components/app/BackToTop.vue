@@ -10,7 +10,7 @@
     <button
       v-if="showButton"
       type="button"
-      class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-nord-blue hover:bg-nord-frost text-white shadow-lg flex items-center justify-center transition-colors duration-150"
+      class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-primary-fill hover:bg-primary text-foreground hover:text-background shadow-lg flex items-center justify-center transition-colors duration-150"
       aria-label="Back to top"
       @click="scrollToTop"
     >

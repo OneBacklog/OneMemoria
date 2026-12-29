@@ -1,6 +1,6 @@
 <template>
   <div>
-    <NuxtLoadingIndicator color="var(--nord-aurora)" />
+    <NuxtLoadingIndicator color="var(--color-primary)" />
     <ClientOnly>
       <NuxtRouteAnnouncer />
     </ClientOnly>

@@ -1,29 +1,30 @@
 <template>
   <div
-    class="note-card group relative rounded-xl border border-nord-ice dark:border-nord-graphite bg-white dark:bg-nord-obsidian cursor-pointer select-none transition-all duration-150 hover:shadow-lg hover:brightness-95 dark:hover:brightness-110 focus-visible:outline-2 focus-visible:outline-nord-aurora"
+    class="note-card group relative rounded-xl bg-surface cursor-pointer select-none [-webkit-touch-callout:none] transition duration-150 hover:shadow-lg hover:bg-overlay"
     tabindex="0"
     :aria-label="`Open note: ${note.title}`"
     @click="$emit('open', note)"
     @keydown.enter.self="$emit('open', note)"
     @keydown.space.self.prevent="$emit('open', note)"
     @contextmenu.prevent="onContextMenu"
+    v-on="longPressHandlers"
   >
-    <!-- Image attachments preview — bleeds past card border for immersive look -->
+    <!-- Image attachments preview -->
     <AttachmentImageGrid
       v-if="imageAttachments.length > 0"
       :attachments="imageAttachments"
       :on-delete="deleteAtt"
       :max-visible="4"
-      class="-mx-px -mt-px rounded-t-xl overflow-hidden"
+      class="rounded-t-xl overflow-hidden"
       @click.stop
     />
 
     <div class="flex-1 p-3 min-w-0 flex flex-col gap-2" :class="status ? 'pb-12' : ''">
-      <h3 v-if="note.title" class="font-medium text-lg text-nord-storm dark:text-nord-snow tracking-wide">
+      <h3 v-if="note.title" class="font-medium text-lg text-foreground tracking-wide break-words">
         {{ note.title }}
       </h3>
 
-      <div v-if="note.type === 'text' && note.content" class="text-sm text-nord-obsidian dark:text-nord-ice line-clamp-10 whitespace-pre-wrap">
+      <div v-if="note.type === 'text' && note.content" class="text-sm text-foreground line-clamp-10 whitespace-pre-wrap">
         {{ note.content }}
       </div>
 
@@ -35,17 +36,17 @@
           <div
             v-for="att in visibleFileAttachments"
             :key="att.id"
-            class="flex items-center gap-1.5 text-xs text-nord-slate dark:text-nord-ice min-w-0"
+            class="flex items-center gap-1.5 text-xs text-secondary min-w-0"
           >
             <UiIcon name="paperclip" class="w-3 h-3 flex-shrink-0" />
             <span class="truncate">{{ att.filename }}</span>
           </div>
-          <div v-if="hiddenFileCount > 0" class="text-xs text-nord-slate dark:text-nord-frost mt-0.5 pl-0.5">
+          <div v-if="hiddenFileCount > 0" class="text-xs text-secondary mt-0.5 pl-0.5">
             +{{ hiddenFileCount }} more
           </div>
         </div>
 
-        <div v-if="uploading" class="flex items-center gap-2 text-xs text-nord-frost" role="status">
+        <div v-if="uploading" class="flex items-center gap-2 text-xs text-secondary" role="status">
           <UiSpinner />
           Uploading...
         </div>
@@ -105,15 +106,16 @@ const visibleFileAttachments = computed(() => fileAttachments.value.slice(0, FIL
 const hiddenFileCount = computed(() => Math.max(0, fileAttachments.value.length - FILE_PREVIEW_LIMIT))
 const uploading = computed(() => isUploading(props.note.id))
 
-const contextMenu = ref<{ open: (event: MouseEvent) => void }>()
+const contextMenu = ref<{ open: (point: { clientX: number; clientY: number }) => void }>()
 const { fileInputRef, openFilePicker, onFilesSelected } = useFilePicker((files) => {
   void uploadAttachment(props.note.id, files)
 })
 const showLabelPicker = ref(false)
 
-const onContextMenu = (e: MouseEvent) => {
-  if (!props.status) contextMenu.value?.open(e)
+const onContextMenu = (point: { clientX: number; clientY: number }) => {
+  if (!props.status) contextMenu.value?.open(point)
 }
+const longPressHandlers = useLongPress(onContextMenu)
 
 const onLabelUpdate = async (ids: string[]) => {
   await updateNote(props.note.id, { labelIds: ids }).catch((e) => {

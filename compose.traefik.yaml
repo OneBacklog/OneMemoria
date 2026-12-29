@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/onebacklog/onearctic:3
+    image: ghcr.io/onebacklog/onememoria:4
     environment:
       - NODE_ENV=production
       - COOKIE_SECURE=${COOKIE_SECURE}
@@ -20,16 +20,16 @@ services:
     restart: unless-stopped
     networks:
       - traefik # Change to your existing Traefik network name
-      - onearctic
+      - onememoria
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=traefik"
-      - "traefik.http.routers.onearctic.rule=Host(`arctic.YOUR_DOMAIN.com`)" # Change to your domain
-      - "traefik.http.routers.onearctic.tls.certresolver=YOUR_CERT_RESOLVER" # Change to your cert resolver
-      - "traefik.http.routers.onearctic.entrypoints=websecure"
+      - "traefik.http.routers.onememoria.rule=Host(`memoria.YOUR_DOMAIN.com`)" # Change to your domain
+      - "traefik.http.routers.onememoria.tls.certresolver=YOUR_CERT_RESOLVER" # Change to your cert resolver
+      - "traefik.http.routers.onememoria.entrypoints=websecure"
 
   setup-auth:
-    image: ghcr.io/onebacklog/onearctic:3
+    image: ghcr.io/onebacklog/onememoria:4
     profiles: [tools]
     environment:
       - DATABASE_PATH=${DATABASE_PATH}
@@ -39,7 +39,7 @@ services:
       - ./data/db:/app/data/db
     command: node /app/scripts/setup-auth.mjs
     networks:
-      - onearctic
+      - onememoria
 
   meilisearch:
     image: getmeili/meilisearch:v1.38.2
@@ -58,10 +58,10 @@ services:
       retries: 5
     restart: unless-stopped
     networks:
-      - onearctic
+      - onememoria
 
 networks:
   traefik: # Change to your existing Traefik network name
     external: true
-  onearctic:
+  onememoria:
     driver: bridge

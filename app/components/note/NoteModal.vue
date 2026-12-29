@@ -2,8 +2,8 @@
   <UiModal
     :labelledby="readonly && note ? titleId : undefined"
     :label="readonly && note ? undefined : (note ? 'Edit Note' : 'New Note')"
-    backdrop-class="bg-black/60 py-8 overflow-y-auto"
-    panel-class="w-full max-w-xl rounded-xl shadow-2xl border border-nord-graphite bg-nord-obsidian my-auto"
+    backdrop-class="bg-background/80 py-8 overflow-y-auto"
+    panel-class="w-full max-w-xl rounded-xl shadow-2xl bg-surface my-auto"
     @close="handleClose"
   >
     <NoteReadonlyView

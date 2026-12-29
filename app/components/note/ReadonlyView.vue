@@ -3,15 +3,15 @@
     <AttachmentImageGrid
       v-if="imageAttachments.length > 0"
       :attachments="imageAttachments"
-      class="-mx-px -mt-px rounded-t-xl overflow-hidden"
+      class="rounded-t-xl overflow-hidden"
     />
 
     <div class="p-4">
-      <h2 :id="titleId" class="text-lg font-medium text-nord-snow mb-2 tracking-wide">
+      <h2 :id="titleId" class="text-lg font-medium text-foreground mb-2 tracking-wide">
         {{ note.title }}
       </h2>
 
-      <div v-if="note.type === 'text' && note.content" class="text-sm text-nord-ice whitespace-pre-wrap">
+      <div v-if="note.type === 'text' && note.content" class="text-sm text-foreground whitespace-pre-wrap">
         {{ note.content }}
       </div>
 
@@ -31,7 +31,7 @@
       </div>
       <button
         type="button"
-        class="px-4 py-1.5 text-sm font-medium text-nord-ice hover:bg-nord-graphite rounded-lg transition-colors"
+        class="btn btn-ghost"
         @click="emit('close')"
       >
         Close

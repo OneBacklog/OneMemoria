@@ -1,6 +1,6 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-nord-snow dark:bg-nord-storm">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[400] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-nord-blue focus:text-white">Skip to Content</a>
+  <div class="min-h-screen flex flex-col">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[400] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary-fill focus:text-foreground focus:font-semibold">Skip to Content</a>
     <AppHeader @toggle-sidebar="toggleSidebar" />
     <div class="flex flex-1 pt-16">
       <AppSidebar :open="sidebarOpen" :animated="sidebarAnimated" @close="sidebarOpen = false" />
@@ -8,7 +8,7 @@
         <div
           class="max-w-[1400px] mx-auto px-4 py-6"
           :class="[
-            sidebarOpen === false ? 'pl-20' : 'pl-20 md:pl-[272px]',
+            sidebarOpen === false ? 'md:pl-20' : 'md:pl-[272px]',
             sidebarAnimated ? 'transition-[padding] duration-300 ease-in-out' : '',
           ]"
         >

@@ -6,18 +6,18 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'OneArctic',
-      link: [{ rel: 'manifest', href: '/manifest.json' }],
+      title: 'OneMemoria',
+      meta: [{ name: 'theme-color', content: '#3b4252' }],
+      link: [
+        { rel: 'manifest', href: '/manifest.json' },
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', href: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
     },
   },
 
-  modules: ['@vite-pwa/nuxt', '@nuxtjs/color-mode'],
-
-  colorMode: {
-    classSuffix: '',
-    preference: 'dark',
-    fallback: 'dark',
-  },
+  modules: ['@vite-pwa/nuxt'],
 
   vite: {
     optimizeDeps: {
@@ -37,21 +37,24 @@ export default defineNuxtConfig({
     registerType: 'autoUpdate',
     manifestFilename: 'manifest.json',
     manifest: {
-      name: 'OneArctic Note',
-      short_name: 'OneArctic',
+      name: 'OneMemoria',
+      short_name: 'OneMemoria',
       description: 'Personal Note-Taking App',
-      theme_color: '#3B4252',
-      background_color: '#3B4252',
+      theme_color: '#3b4252',
+      background_color: '#2e3440',
       display: 'standalone',
       start_url: '/',
       orientation: 'portrait',
       icons: [
+        { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
         { src: '/icon.png', sizes: '512x512', type: 'image/png' },
-        { src: '/icon.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        { src: '/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
       ],
     },
     workbox: {
-      navigateFallback: null,
+      // Off: pages are rendered per session. It must be '' because @vite-pwa/nuxt replaces null with '/'
+      // in development, and then serves a saved copy of '/' (e.g. the login redirect) on every refresh.
+      navigateFallback: '',
       globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
       disableDevLogs: true,
       navigationPreload: false,

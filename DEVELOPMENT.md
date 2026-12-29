@@ -10,8 +10,8 @@
 1. Clone the repo:
 
 ```bash
-git clone https://github.com/OneBacklog/OneArctic
-cd OneArctic
+git clone https://github.com/OneBacklog/OneMemoria
+cd OneMemoria
 ```
 
 2. Generate secrets and create data folders:
@@ -59,7 +59,7 @@ npm install
 2. Start Meilisearch:
 
 ```bash
-docker run -d --name onearctic-meili -p 7700:7700 \
+docker run -d --name onememoria-meili -p 7700:7700 \
   -e MEILI_MASTER_KEY=dev-master-key -e MEILI_NO_ANALYTICS=true \
   getmeili/meilisearch:v1.38.2
 ```
@@ -70,7 +70,7 @@ docker run -d --name onearctic-meili -p 7700:7700 \
 JWT_SECRET=<output of: openssl rand -hex 32>
 MEILI_MASTER_KEY=dev-master-key
 COOKIE_SECURE=false
-DATABASE_PATH=./data/db/onearctic.db
+DATABASE_PATH=./data/db/onememoria.db
 FILES_PATH=./data/files
 MEILISEARCH_HOST=http://localhost:7700
 ```

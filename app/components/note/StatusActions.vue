@@ -7,7 +7,7 @@
       aria-label="Restore"
       @click.stop="run(status === 'archived' ? unarchiveNote : restoreNote)"
     >
-      <UiIcon name="restore" class="w-5 h-5" />
+      <UiIcon name="undo" class="w-5 h-5" />
     </button>
     <button
       v-if="status === 'archived'"
@@ -22,7 +22,7 @@
     <button
       v-else
       type="button"
-      class="toolbar-btn text-nord-ember"
+      class="toolbar-btn text-danger hover:text-danger"
       title="Delete Permanently"
       aria-label="Delete Permanently"
       @click.stop="confirmingDelete = true"
