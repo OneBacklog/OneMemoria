@@ -84,27 +84,18 @@ const select = (action: () => void) => {
   close()
 }
 
-// Opens down and to the right of (left, top); without enough room it flips to end at (right, bottom)
-const show = (left: number, top: number, right = left, bottom = top) => {
+const open = ({ clientX, clientY }: { clientX: number; clientY: number }) => {
   returnFocusTo = document.activeElement as HTMLElement | null
-  x.value = left
-  y.value = top
+  x.value = clientX
+  y.value = clientY
   visible.value = true
   nextTick(() => {
     const menuW = menuEl.value?.offsetWidth ?? 180
     const menuH = menuEl.value?.offsetHeight ?? 200
-    if (left + menuW > window.innerWidth) x.value = Math.max(0, right - menuW)
-    if (top + menuH > window.innerHeight) y.value = Math.max(0, bottom - menuH)
+    if (clientX + menuW > window.innerWidth) x.value = Math.max(0, clientX - menuW)
+    if (clientY + menuH > window.innerHeight) y.value = Math.max(0, clientY - menuH)
     menuItems()[0]?.focus()
   })
-}
-
-const open = (event: MouseEvent) => show(event.clientX, event.clientY)
-
-/** Opens next to a button; keyboard clicks have no pointer position to use */
-const openAt = (anchor: HTMLElement) => {
-  const { left, right, top, bottom } = anchor.getBoundingClientRect()
-  show(left, bottom + 4, right, top - 4)
 }
 
 // Arrow keys move between items; Tab closes the menu like a native one
@@ -123,7 +114,7 @@ const onMenuKeydown = (e: KeyboardEvent) => {
 useEscapeKey(close, visible)
 onUnmounted(() => { visible.value = false })
 
-defineExpose({ open, openAt })
+defineExpose({ open })
 </script>
 
 <style scoped>

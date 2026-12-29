@@ -1,12 +1,13 @@
 <template>
   <div
-    class="note-card group relative rounded-xl bg-surface cursor-pointer select-none transition duration-150 hover:shadow-lg hover:bg-overlay"
+    class="note-card group relative rounded-xl bg-surface cursor-pointer select-none [-webkit-touch-callout:none] transition duration-150 hover:shadow-lg hover:bg-overlay"
     tabindex="0"
     :aria-label="`Open note: ${note.title}`"
     @click="$emit('open', note)"
     @keydown.enter.self="$emit('open', note)"
     @keydown.space.self.prevent="$emit('open', note)"
     @contextmenu.prevent="onContextMenu"
+    v-on="longPressHandlers"
   >
     <!-- Image attachments preview -->
     <AttachmentImageGrid
@@ -19,7 +20,7 @@
     />
 
     <div class="flex-1 p-3 min-w-0 flex flex-col gap-2" :class="status ? 'pb-12' : ''">
-      <h3 v-if="note.title" class="font-medium text-lg text-foreground tracking-wide break-words" :class="!status && imageAttachments.length === 0 ? 'pr-8' : ''">
+      <h3 v-if="note.title" class="font-medium text-lg text-foreground tracking-wide break-words">
         {{ note.title }}
       </h3>
 
@@ -59,18 +60,6 @@
     <NoteStatusActions v-if="status" :note="note" :status="status" class="absolute bottom-2 left-2" />
 
     <template v-if="!status">
-      <!-- Same menu as right-click; always visible where hovering isn't possible -->
-      <button
-        type="button"
-        class="card-menu-btn"
-        title="Note Actions"
-        aria-label="Note Actions"
-        aria-haspopup="menu"
-        @click.stop="onMenuButton"
-      >
-        <UiIcon name="ellipsis-vertical" class="w-5 h-5" />
-      </button>
-
       <NoteContextMenu
         ref="contextMenu"
         :note="note"
@@ -117,17 +106,16 @@ const visibleFileAttachments = computed(() => fileAttachments.value.slice(0, FIL
 const hiddenFileCount = computed(() => Math.max(0, fileAttachments.value.length - FILE_PREVIEW_LIMIT))
 const uploading = computed(() => isUploading(props.note.id))
 
-const contextMenu = ref<{ open: (event: MouseEvent) => void; openAt: (anchor: HTMLElement) => void }>()
+const contextMenu = ref<{ open: (point: { clientX: number; clientY: number }) => void }>()
 const { fileInputRef, openFilePicker, onFilesSelected } = useFilePicker((files) => {
   void uploadAttachment(props.note.id, files)
 })
 const showLabelPicker = ref(false)
 
-const onContextMenu = (e: MouseEvent) => {
-  if (!props.status) contextMenu.value?.open(e)
+const onContextMenu = (point: { clientX: number; clientY: number }) => {
+  if (!props.status) contextMenu.value?.open(point)
 }
-
-const onMenuButton = (e: MouseEvent) => contextMenu.value?.openAt(e.currentTarget as HTMLElement)
+const longPressHandlers = useLongPress(onContextMenu)
 
 const onLabelUpdate = async (ids: string[]) => {
   await updateNote(props.note.id, { labelIds: ids }).catch((e) => {
@@ -135,12 +123,3 @@ const onLabelUpdate = async (ids: string[]) => {
   })
 }
 </script>
-
-<style scoped>
-@reference "../../assets/css/main.css";
-
-.card-menu-btn {
-  @apply absolute top-2 right-2 w-8 h-8 flex items-center justify-center rounded-full bg-background/80 text-foreground
-    transition-opacity opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100;
-}
-</style>
