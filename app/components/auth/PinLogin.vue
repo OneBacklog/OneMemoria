@@ -1,8 +1,8 @@
 <template>
   <div class="w-full max-w-sm mx-auto text-center flex flex-col items-stretch">
     <div class="mb-8">
-      <div class="w-20 h-20 mx-auto mb-4">
-        <img src="/logo.svg" alt="" class="w-20 h-20">
+      <div class="w-16 h-16 mx-auto mb-4">
+        <img src="/icon.svg" alt="" class="w-16 h-16">
       </div>
       <h1 class="text-2xl font-semibold text-foreground">OneMemoria</h1>
       <p class="text-secondary mt-2 text-sm">Enter OTP to Continue</p>
