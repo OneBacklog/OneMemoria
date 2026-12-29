@@ -88,13 +88,25 @@
       </ul>
 
       <div v-if="activeLabels.length > 0" class="flex flex-wrap gap-1 mt-3">
-        <LabelChip v-for="label in activeLabels" :key="label.id" :label="label" />
+        <button
+          v-for="label in activeLabels"
+          :key="label.id"
+          type="button"
+          class="inline-flex rounded-full hover:opacity-80 transition-opacity"
+          title="Set Labels"
+          :aria-label="`Set Labels: ${label.name}`"
+          aria-haspopup="dialog"
+          @click.stop="showLabelPicker = true"
+        >
+          <LabelChip :label="label" />
+        </button>
       </div>
     </div>
 
     <!-- Bottom bar: toolbar + close button -->
     <div class="flex items-center justify-between px-3 pb-3">
       <NoteToolbar
+        v-model:label-picker-open="showLabelPicker"
         :note="note"
         :selected-label-ids="draft.labelIds"
         :copy-source="draft"
@@ -142,6 +154,8 @@ const draft = useNoteDraft()
 const { deleteAttachment } = useNoteAttachments()
 const { labels } = useLabels()
 const { isUploading } = useNoteUploadState()
+
+const showLabelPicker = ref(false)
 
 const titleInputId = useId()
 const contentInputId = useId()

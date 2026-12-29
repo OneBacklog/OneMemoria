@@ -76,5 +76,6 @@ defineEmits<{
   'trash': []
 }>()
 
-const showLabelPicker = ref(false)
+/** Optional v-model, so the editor can also open the picker from a label */
+const showLabelPicker = defineModel<boolean>('labelPickerOpen', { default: false })
 </script>
