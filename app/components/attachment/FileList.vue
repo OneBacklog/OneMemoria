@@ -19,17 +19,13 @@
         @touchstart.prevent="startTouchDrag(idx)"
       />
       <UiIcon name="paperclip" class="w-4 h-4 text-secondary flex-shrink-0" />
-      <template v-if="renamingId === att.id">
-        <input
-          :ref="(el) => setRenameRef(att.id, el)"
-          v-model="renameValue"
-          type="text"
-          aria-label="Filename"
-          class="flex-1 text-sm input-base rounded-md px-2 py-0.5"
-          @keydown.enter.prevent="saveRename(att)"
-          @keydown.escape.prevent="cancelRename"
-        >
-      </template>
+      <UiInlineRename
+        v-if="renamingId === att.id"
+        :name="att.filename"
+        label="Filename"
+        @save="(name) => saveRename(att, name)"
+        @cancel="renamingId = null"
+      />
       <a
         v-else
         :href="fileUrl(att.id, 'download')"
@@ -46,11 +42,7 @@
         <button type="button" class="text-sm text-secondary hover:underline" @click.stop="confirmingId = null">Cancel</button>
         <button type="button" class="text-sm text-danger font-medium hover:underline" :aria-label="`Confirm Delete ${att.filename}`" @click.stop="$emit('delete', att.id); confirmingId = null">Delete</button>
       </template>
-      <template v-else-if="renamingId === att.id">
-        <button type="button" class="text-sm text-secondary hover:underline" @click.stop="cancelRename">Cancel</button>
-        <button type="button" class="text-sm text-primary font-medium hover:underline" @click.stop="saveRename(att)">Save</button>
-      </template>
-      <template v-else>
+      <template v-else-if="renamingId !== att.id">
         <span class="text-sm text-secondary">{{ formatSize(att.size) }}</span>
         <button
           v-if="deletable && noteId"
@@ -58,9 +50,9 @@
           class="-mr-1 w-6 h-6 flex items-center justify-center rounded-full text-secondary hover:bg-foreground/8 transition-all flex-shrink-0"
           title="Rename"
           :aria-label="`Rename ${att.filename}`"
-          @click.stop="startRename(att)"
+          @click.stop="renamingId = att.id"
         >
-          <UiIcon name="pencil" class="w-3.5 h-3.5" />
+          <UiIcon name="pencil-square" class="w-3.5 h-3.5" />
         </button>
         <button
           v-if="deletable"
@@ -91,7 +83,6 @@
 </template>
 
 <script setup lang="ts">
-import type { ComponentPublicInstance } from 'vue'
 import type { Attachment } from '#shared/types/notes'
 const props = defineProps<{
   attachments: Attachment[]
@@ -103,8 +94,6 @@ defineEmits<{ delete: [id: string] }>()
 
 const confirmingId = ref<string | null>(null)
 const renamingId = ref<string | null>(null)
-const renameValue = ref('')
-const renameInputRefs = ref<Record<string, HTMLInputElement | null>>({})
 const { show: showSnackbar } = useSnackbar()
 const { renameAttachment, reorderAttachments } = useNoteAttachments()
 // Local copy so a drag shows the new order immediately, before the server confirms it
@@ -132,32 +121,11 @@ const openAttachment = (att: Attachment) => {
   downloadFile(fileUrl(att.id, 'download'), att.filename)
 }
 
-const startRename = async (att: Attachment) => {
-  renamingId.value = att.id
-  renameValue.value = att.filename
-  await nextTick()
-  renameInputRefs.value[att.id]?.focus()
-}
-
-const cancelRename = () => {
-  renamingId.value = null
-  renameValue.value = ''
-}
-
-const saveRename = async (att: Attachment) => {
+const saveRename = async (att: Attachment, name: string) => {
   if (!props.noteId) return
-  const nextName = renameValue.value.trim()
-  if (!nextName) {
-    showSnackbar('Filename is Required', 'error')
-    return
-  }
-  if (await renameAttachment(props.noteId, att.id, nextName)) {
+  if (await renameAttachment(props.noteId, att.id, name)) {
     showSnackbar('Attachment Renamed')
-    cancelRename()
+    renamingId.value = null
   }
-}
-
-const setRenameRef = (id: string, el: Element | ComponentPublicInstance | null) => {
-  renameInputRefs.value[id] = el instanceof HTMLInputElement ? el : null
 }
 </script>
