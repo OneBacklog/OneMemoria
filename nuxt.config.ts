@@ -17,13 +17,7 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: ['@vite-pwa/nuxt', '@nuxtjs/color-mode'],
-
-  colorMode: {
-    classSuffix: '',
-    preference: 'dark',
-    fallback: 'dark',
-  },
+  modules: ['@vite-pwa/nuxt'],
 
   vite: {
     optimizeDeps: {

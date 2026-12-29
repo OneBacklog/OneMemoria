@@ -1,7 +1,7 @@
 <template>
   <UiModal
     label="Manage Labels"
-    panel-class="bg-nord-mist dark:bg-nord-obsidian rounded-2xl shadow-2xl w-full max-w-sm p-4"
+    panel-class="bg-surface border rounded-xl shadow-2xl w-full max-w-sm p-4"
     @close="onEscape"
   >
     <LabelCreateForm class="gap-2 mb-4" autofocus />
@@ -13,7 +13,7 @@
         :key="label.id"
         :data-drag-idx="index"
         class="flex items-center gap-2 rounded-lg px-2 py-1 transition-colors"
-        :class="dragOverIndex === index ? 'bg-nord-aurora/20' : 'hover:bg-nord-ice dark:hover:bg-nord-graphite'"
+        :class="dragOverIndex === index ? 'bg-primary/12' : 'hover:bg-foreground/8'"
         draggable="true"
         @dragstart="onDragStart(index)"
         @dragover.prevent="onDragOver(index)"
@@ -24,7 +24,7 @@
         <UiIcon
           v-show="editingId !== label.id"
           name="drag-handle"
-          class="w-4 h-4 text-white opacity-50 flex-shrink-0 cursor-grab active:cursor-grabbing touch-none select-none"
+          class="w-4 h-4 text-secondary flex-shrink-0 cursor-grab active:cursor-grabbing touch-none select-none"
           @touchstart.prevent="startTouchDrag(index)"
         />
 
@@ -35,39 +35,39 @@
             ref="editInput"
             v-model="editName"
             :maxlength="CONSTRAINTS.LABEL_MAX_LENGTH"
-            class="flex-1 min-w-0 bg-nord-ice dark:bg-nord-graphite rounded-lg px-3 py-1 text-sm outline-none text-nord-storm dark:text-nord-snow"
+            class="flex-1 min-w-0 input-base py-1"
             @keydown.enter="saveEdit(label.id)"
             @keydown.escape.prevent="editingId = null"
           >
-          <button type="button" class="flex-shrink-0 text-nord-aurora hover:text-nord-frost text-sm font-medium px-2" @click="saveEdit(label.id)">Save</button>
+          <button type="button" class="flex-shrink-0 text-primary hover:text-primary/80 text-sm font-medium px-2" @click="saveEdit(label.id)">Save</button>
         </template>
         <template v-else>
-          <span class="flex-1 text-sm text-nord-obsidian dark:text-nord-ice truncate">{{ label.name }}</span>
+          <span class="flex-1 text-sm text-foreground truncate">{{ label.name }}</span>
           <button
             type="button"
-            class="w-7 h-7 rounded-full hover:bg-nord-ice dark:hover:bg-nord-graphite flex items-center justify-center"
+            class="btn-icon-sm"
             :aria-label="`Rename ${label.name}`"
             @click="startEdit(label)"
           >
-            <UiIcon name="pencil-square" class="w-4 h-4 text-nord-slate dark:text-nord-frost" />
+            <UiIcon name="pencil-square" class="w-4 h-4" />
           </button>
           <button
             type="button"
-            class="w-7 h-7 rounded-full hover:bg-nord-ice dark:hover:bg-nord-graphite flex items-center justify-center"
+            class="btn-icon-sm"
             :aria-label="`Delete ${label.name}`"
             @click="confirmDelete(label)"
           >
-            <UiIcon name="trash" class="w-4 h-4 text-nord-ember" />
+            <UiIcon name="trash" class="w-4 h-4 text-danger" />
           </button>
         </template>
       </li>
 
-      <li v-if="localLabels.length === 0" class="text-sm text-nord-slate dark:text-nord-frost text-center py-4">No Labels Yet</li>
+      <li v-if="localLabels.length === 0" class="text-sm text-secondary text-center py-4">No Labels Yet</li>
     </ul>
 
     <button
       type="button"
-      class="mt-4 w-full py-2 text-sm text-nord-slate dark:text-nord-ice hover:bg-nord-ice dark:hover:bg-nord-graphite rounded-lg transition-colors"
+      class="btn btn-ghost mt-4 w-full"
       @click="$emit('close')"
     >
       Done
@@ -80,7 +80,7 @@
       @cancel="deletingLabel = null"
       @confirm="doDelete"
     >
-      "<span class="font-medium text-nord-obsidian dark:text-nord-ice">{{ deletingLabel.name }}</span>" will be removed from all notes. This cannot be undone.
+      "<span class="font-medium text-foreground">{{ deletingLabel.name }}</span>" will be removed from all notes. This cannot be undone.
     </UiConfirmDialog>
   </UiModal>
 </template>

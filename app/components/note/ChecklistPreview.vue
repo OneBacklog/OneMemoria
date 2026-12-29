@@ -6,19 +6,19 @@
       class="flex items-center gap-2 text-sm"
     >
       <span
-        class="rounded flex-shrink-0 flex items-center justify-center"
+        class="check-box"
         :class="[
           size === 'md' ? 'w-5 h-5 border-2' : 'w-4 h-4 border',
-          item.isChecked ? 'bg-nord-frost border-nord-frost' : 'border-nord-ice dark:border-nord-slate',
+          item.isChecked ? 'check-box-checked' : '',
         ]"
       >
-        <UiIcon v-if="item.isChecked" name="check" class="w-3 h-3 text-white" />
+        <UiIcon v-if="item.isChecked" name="check" class="w-3 h-3" />
       </span>
-      <span :class="item.isChecked ? 'line-through text-nord-slate dark:text-nord-frost' : 'text-nord-obsidian dark:text-nord-ice'">
+      <span :class="item.isChecked ? 'line-through text-secondary' : 'text-foreground'">
         <span v-if="item.isChecked" class="sr-only">Done: </span>{{ item.text }}
       </span>
     </li>
-    <li v-if="hiddenCount > 0" class="text-xs text-nord-slate dark:text-nord-frost mt-1">
+    <li v-if="hiddenCount > 0" class="text-xs text-secondary mt-1">
       +{{ hiddenCount }} more
     </li>
   </ul>

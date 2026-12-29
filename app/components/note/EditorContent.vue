@@ -27,10 +27,10 @@
         placeholder="Title"
         :maxlength="CONSTRAINTS.TITLE_MAX_LENGTH"
         :aria-invalid="draft.titleError || undefined"
-        class="w-full bg-transparent text-lg font-medium placeholder-nord-frost outline-none mb-2 transition-colors"
+        class="w-full bg-transparent text-lg font-medium outline-none mb-2 transition-colors"
         :class="draft.titleError
-          ? 'text-nord-ember placeholder-nord-ember/60 border-b border-nord-ember'
-          : 'text-nord-snow'"
+          ? 'text-danger placeholder:text-danger border-b border-danger'
+          : 'text-foreground'"
         @input="onTitleInput"
       >
 
@@ -43,7 +43,7 @@
           placeholder="Take a note..."
           rows="3"
           :maxlength="CONSTRAINTS.CONTENT_MAX_LENGTH"
-          class="w-full bg-transparent text-sm text-nord-ice placeholder-nord-frost outline-none resize-none min-h-[80px] max-h-[60vh] overflow-y-auto"
+          class="w-full bg-transparent text-sm text-foreground outline-none resize-none min-h-[80px] max-h-[60vh] overflow-y-auto"
           @input="autoResize"
         />
       </template>
@@ -62,7 +62,7 @@
 
       <div
         v-if="showUploading && fileAttachments.length === 0 && uploadingOtherFiles.length === 0"
-        class="flex items-center gap-2 px-2 py-1.5 text-sm text-nord-frost"
+        class="flex items-center gap-2 px-2 py-1.5 text-sm text-secondary"
         role="status"
       >
         <UiSpinner />
@@ -74,12 +74,12 @@
         <li
           v-for="file in pendingOtherFiles"
           :key="`${file.name}-${file.lastModified}`"
-          class="flex items-center gap-1 px-2 py-1 bg-nord-graphite/50 rounded text-xs text-nord-ice"
+          class="flex items-center gap-1 px-2 py-1 bg-overlay rounded text-xs text-foreground"
         >
           <span>{{ file.name }}</span>
           <button
             type="button"
-            class="ml-1 text-nord-frost hover:text-nord-ember transition-colors"
+            class="ml-1 text-secondary hover:text-danger transition-colors"
             :aria-label="`Remove ${file.name}`"
             @click.stop="removePendingFile(file)"
           >
@@ -108,7 +108,7 @@
       />
       <button
         type="button"
-        class="px-4 py-1.5 text-sm font-medium text-nord-ice hover:bg-nord-graphite rounded-lg transition-colors flex-shrink-0"
+        class="btn btn-ghost flex-shrink-0"
         @click="$emit('close')"
       >
         Close

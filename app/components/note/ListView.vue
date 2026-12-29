@@ -2,15 +2,15 @@
   <div>
     <div
       v-if="heading || mode === 'trash'"
-      class="flex items-center justify-between mb-4"
+      class="flex items-center justify-between gap-3 min-h-10 mb-4"
     >
-      <h1 class="text-xs font-medium text-nord-slate dark:text-nord-frost uppercase tracking-wider" aria-live="polite">
+      <h1 class="text-xl font-semibold text-foreground min-w-0 truncate" aria-live="polite">
         {{ heading }}
       </h1>
       <button
         v-if="mode === 'trash' && notes.length > 0 && searchResults === null"
         type="button"
-        class="text-sm text-nord-ember hover:text-nord-ember/80 font-medium"
+        class="btn flex-shrink-0 border border-danger text-danger hover:bg-danger-fill hover:text-foreground"
         @click="confirmingEmpty = true"
       >
         Delete All
@@ -36,7 +36,8 @@
     <NoteGrid
       :notes="displayedNotes"
       :status="status"
-      :empty-message="emptyMessage"
+      :empty-message="emptyState.message"
+      :empty-icon="emptyState.icon"
       @open="openEditor"
     />
 
@@ -67,6 +68,7 @@
 
 <script setup lang="ts">
 import type { Note, NoteStatus } from '#shared/types/notes'
+import type { IconName } from '~/utils/icons'
 
 // One list page for every view: all notes, a label, the archive and the trash.
 const props = defineProps<{
@@ -89,17 +91,20 @@ const labelName = computed(() => labels.value.find((l) => l.id === props.labelId
 const heading = computed(() => {
   if (searchResults.value !== null) {
     const count = searchResults.value.length
-    return count ? `${count} result${count !== 1 ? 's' : ''}` : 'No results found'
+    return `${count} result${count !== 1 ? 's' : ''}`
   }
   return { notes: '', label: labelName.value || 'Label', archive: 'Archive', trash: 'Trash' }[props.mode]
 })
 
-const emptyMessage = computed(() => ({
-  notes: 'Notes you add appear here.',
-  label: `No notes with label '${labelName.value}'.`,
-  archive: 'No notes in Archive.',
-  trash: 'No notes in Trash.',
-})[props.mode])
+const emptyState = computed<{ icon: IconName; message: string }>(() => {
+  if (searchResults.value !== null) return { icon: 'search', message: 'No notes match your search.' }
+  switch (props.mode) {
+    case 'label': return { icon: 'tag', message: `No notes with label '${labelName.value}'.` }
+    case 'archive': return { icon: 'archive', message: 'No notes in Archive.' }
+    case 'trash': return { icon: 'trash', message: 'No notes in Trash.' }
+    default: return { icon: 'document', message: 'Notes you add appear here.' }
+  }
+})
 
 const listParams = computed(() => ({
   archived: props.mode === 'archive' || undefined,

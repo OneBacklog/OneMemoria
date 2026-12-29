@@ -1,11 +1,11 @@
 <template>
   <div class="w-full max-w-sm mx-auto text-center flex flex-col items-stretch">
     <div class="mb-8">
-      <div class="w-16 h-16 mx-auto mb-4">
-        <img src="/icon.svg" alt="" class="w-16 h-16">
+      <div class="w-20 h-20 mx-auto mb-4">
+        <img src="/logo.svg" alt="" class="w-20 h-20">
       </div>
-      <h1 class="text-2xl font-semibold text-nord-snow">OneMemoria</h1>
-      <p class="text-nord-frost mt-2 text-sm">Enter OTP to Continue</p>
+      <h1 class="text-2xl font-semibold text-foreground">OneMemoria</h1>
+      <p class="text-secondary mt-2 text-sm">Enter OTP to Continue</p>
     </div>
 
     <div class="md:block hidden">
@@ -15,9 +15,9 @@
         autocomplete="one-time-code"
         :disabled="loading || cooldown > 0"
         :input-class="{
-          'border-nord-ember animate-shake': shake,
-          'border-nord-orange opacity-60': cooldown > 0 && !shake,
-          'border-nord-graphite focus:border-nord-aurora': !shake && cooldown === 0,
+          'border-danger animate-shake': shake,
+          'border-warning opacity-60': cooldown > 0 && !shake,
+          'border-border focus:border-primary focus:ring-3 focus:ring-primary/25': !shake && cooldown === 0,
           'cursor-not-allowed': loading || cooldown > 0,
         }"
         @input="onInput"
@@ -38,7 +38,7 @@
           v-for="idx in OTP_LENGTH"
           :key="idx"
           class="w-[1rem] h-[1rem] rounded-full border-2"
-          :class="idx <= code.length ? 'bg-nord-snow border-nord-snow' : 'border-nord-graphite'"
+          :class="idx <= code.length ? 'bg-primary border-primary' : 'border-border'"
         />
       </div>
 
@@ -53,12 +53,12 @@
     <!-- Cooldown / error (reserve space to avoid layout shift); announced to screen readers -->
     <div class="mt-8 min-h-[44px]" role="alert">
       <div v-if="cooldown > 0" class="flex flex-col items-center gap-1">
-        <p class="text-nord-orange text-sm font-medium">Too Many Wrong Attempts</p>
-        <p class="text-nord-frost text-sm">Try Again in <span class="font-bold text-nord-yellow">{{ cooldown }}s</span></p>
+        <p class="flex items-center gap-1.5 text-warning text-sm font-medium"><UiIcon name="warning" class="w-4 h-4" />Too Many Wrong Attempts</p>
+        <p class="text-secondary text-sm">Try Again in <span class="font-bold text-warning">{{ cooldown }}s</span></p>
       </div>
       <div v-else-if="error">
-        <p class="text-nord-ember text-sm">{{ error }}</p>
-        <p v-if="attemptsLeft !== null" class="text-nord-frost text-xs mt-1">
+        <p class="flex items-center justify-center gap-1.5 text-danger text-sm"><UiIcon name="warning" class="w-4 h-4" />{{ error }}</p>
+        <p v-if="attemptsLeft !== null" class="text-secondary text-xs mt-1">
           {{ attemptsLeft }} attempt{{ attemptsLeft !== 1 ? 's' : '' }} left before cooldown
         </p>
       </div>

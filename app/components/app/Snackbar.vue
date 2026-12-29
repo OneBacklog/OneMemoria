@@ -6,15 +6,16 @@
     <Transition name="snackbar">
       <div
         v-if="queue.length > 0"
-        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl text-sm font-medium min-w-[200px] max-w-[90vw]"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl text-sm font-semibold min-w-[200px] max-w-[90vw]"
         :class="queue[0]?.type === 'error'
-          ? 'bg-nord-ember text-white'
-          : 'bg-nord-blue text-white'"
+          ? 'bg-danger-fill text-foreground'
+          : 'bg-primary-fill text-foreground'"
       >
+        <UiIcon v-if="queue[0]?.type === 'error'" name="warning" class="w-5 h-5 flex-shrink-0" />
         <span class="flex-1" aria-hidden="true">{{ queue[0]?.message }}</span>
         <button
           type="button"
-          class="hover:opacity-80 transition-opacity ml-2 text-white/70"
+          class="hover:opacity-80 transition-opacity ml-2"
           aria-label="Dismiss"
           @click="dismiss"
         >

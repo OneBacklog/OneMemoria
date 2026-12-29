@@ -1,7 +1,7 @@
 <template>
   <UiModal
     label="Set Labels"
-    panel-class="bg-nord-mist dark:bg-nord-obsidian rounded-xl shadow-xl border border-nord-ice dark:border-nord-graphite p-4 w-80 max-h-[90vh] overflow-y-auto"
+    panel-class="bg-surface rounded-xl shadow-xl border p-4 w-80 max-h-[90vh] overflow-y-auto"
     @close="$emit('close')"
   >
     <label :for="searchId" class="sr-only">Search Labels</label>
@@ -10,7 +10,7 @@
       v-model="search"
       type="text"
       placeholder="Search Labels"
-      class="w-full bg-nord-ice dark:bg-nord-graphite rounded-lg px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-nord-aurora text-nord-storm dark:text-nord-snow placeholder-nord-slate dark:placeholder-nord-frost mb-2"
+      class="w-full input-base mb-2"
       data-autofocus
     >
 
@@ -24,22 +24,22 @@
         type="button"
         role="checkbox"
         :aria-checked="localSelected.includes(label.id)"
-        class="flex items-center gap-2 w-full px-2 py-1.5 rounded-lg hover:bg-nord-ice dark:hover:bg-nord-graphite text-left"
+        class="flex items-center gap-2 w-full px-2 py-1.5 rounded-lg hover:bg-foreground/8 -outline-offset-2 text-left"
         @click="toggle(label.id)"
       >
         <span
-          class="w-4 h-4 rounded border-2 flex items-center justify-center flex-shrink-0"
-          :class="localSelected.includes(label.id) ? 'bg-nord-aurora border-nord-aurora' : 'border-nord-ice dark:border-nord-slate'"
+          class="check-box w-4 h-4 border-2"
+          :class="localSelected.includes(label.id) ? 'check-box-checked' : ''"
         >
-          <UiIcon v-if="localSelected.includes(label.id)" name="check" class="w-3 h-3 text-white" />
+          <UiIcon v-if="localSelected.includes(label.id)" name="check" class="w-3 h-3" />
         </span>
-        <span class="text-sm text-nord-obsidian dark:text-nord-ice truncate">{{ label.name }}</span>
+        <span class="text-sm text-foreground truncate">{{ label.name }}</span>
       </button>
-      <div v-if="filteredLabels.length === 0" class="text-xs text-nord-slate dark:text-nord-frost text-center py-2" role="status">No Labels Found</div>
+      <div v-if="filteredLabels.length === 0" class="text-xs text-secondary text-center py-2" role="status">No Labels Found</div>
     </div>
     <button
       type="button"
-      class="mt-2 w-full py-2 text-sm text-nord-slate dark:text-nord-ice hover:bg-nord-ice dark:hover:bg-nord-graphite rounded-lg transition-colors"
+      class="btn btn-ghost mt-2 w-full"
       @click="$emit('close')"
     >
       Done

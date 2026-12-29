@@ -8,7 +8,7 @@
     :maxlength="CONSTRAINTS.OTP_LENGTH"
     aria-label="One-Time Code"
     :autocomplete="autocomplete"
-    class="pin-input w-full max-w-[240px] mx-auto block text-center text-3xl tracking-[0.6em] indent-[0.6em] font-bold border-2 rounded-xl px-4 py-4 bg-nord-obsidian outline-none transition-colors placeholder-nord-slate"
+    class="pin-input w-full max-w-[240px] mx-auto block text-center text-3xl tracking-[0.6em] indent-[0.6em] font-bold border-2 rounded-xl px-4 py-4 bg-surface text-foreground outline-none transition-colors"
     :class="inputClass"
     placeholder="······"
     :disabled="disabled"

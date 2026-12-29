@@ -37,7 +37,7 @@ withDefaults(defineProps<{
   labelledby: undefined,
   panelClass: '',
   role: 'dialog',
-  backdropClass: 'bg-black/40',
+  backdropClass: 'bg-background/80',
   layer: 'base',
 })
 

@@ -7,7 +7,7 @@
     >
       <button
         type="button"
-        class="block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-nord-aurora"
+        class="block w-full cursor-zoom-in -outline-offset-2"
         :aria-label="isOverflowTile(idx) ? `View all ${attachments.length} images` : `View ${att.filename}`"
         @click.stop="openLightbox(idx)"
       >
@@ -22,7 +22,7 @@
         <!-- +n more overlay on the last visible slot -->
         <span
           v-if="isOverflowTile(idx)"
-          class="absolute inset-0 bg-black/60 flex items-center justify-center text-white text-lg font-semibold"
+          class="absolute inset-0 bg-background/80 flex items-center justify-center text-foreground text-lg font-semibold"
         >
           +{{ hiddenCount }} more
         </span>

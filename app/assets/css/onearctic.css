@@ -1,0 +1,59 @@
+/*
+ * OneArctic theme for Tailwind CSS 4.
+ * OneArctic is based on Nord.
+ *
+ *   @import "tailwindcss";
+ *   @import "./onearctic.css";
+ *
+ * Adds color tokens (bg-surface, text-primary, bg-warning-fill, ...) next to
+ * Tailwind's default palette and makes the page dark by default.
+ */
+
+@theme {
+  /* Base */
+  --color-background: #2e3440; /* page */
+  --color-surface: #3b4252; /* cards, navbars, modals */
+  --color-overlay: #434c5e; /* dropdowns, popovers, active tabs */
+  --color-border: #616e88; /* borders, input outlines, tooltips */
+
+  /* Text */
+  --color-foreground: #eceff4; /* body text and text on fills */
+  --color-secondary: #b9c2d4; /* muted text */
+
+  /* Accents: for text, borders, icons and outlines */
+  --color-primary: #a8c7fa; /* brand, links, hover and focus */
+  --color-favorite: #fbb0cc;
+  --color-success: #75d8b1;
+  --color-info: #64d4f2;
+  --color-warning: #e6c16f;
+  --color-danger: #fbb3b1;
+
+  /* Fills: for backgrounds that carry text-foreground (buttons, badges, toasts) */
+  --color-primary-fill: #6588c3;
+  --color-secondary-fill: #7c889f;
+  --color-favorite-fill: #ba728e;
+  --color-success-fill: #439678;
+  --color-info-fill: #4292a7;
+  --color-warning-fill: #a3833e;
+  --color-danger-fill: #bf7272;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+
+  ::placeholder {
+    color: var(--color-secondary);
+  }
+}

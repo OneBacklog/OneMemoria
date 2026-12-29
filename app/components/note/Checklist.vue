@@ -5,7 +5,7 @@
         v-for="(item, idx) in props.modelValue"
         :key="item.id ?? idx"
         class="flex items-center gap-1 group rounded transition-colors"
-        :class="dragOverIdx === idx ? 'bg-nord-aurora/10' : ''"
+        :class="dragOverIdx === idx ? 'bg-primary/12' : ''"
         :data-drag-idx="idx"
         draggable="true"
         @dragstart="onDragStart(idx)"
@@ -15,7 +15,7 @@
       >
         <UiIcon
           name="drag-handle"
-          class="w-4 h-4 flex-shrink-0 text-white opacity-40 cursor-grab active:cursor-grabbing touch-none select-none"
+          class="w-4 h-4 flex-shrink-0 text-secondary cursor-grab active:cursor-grabbing touch-none select-none"
           @touchstart.prevent="startTouchDrag(idx)"
         />
 
@@ -24,13 +24,13 @@
           role="checkbox"
           :aria-checked="item.isChecked"
           :aria-label="item.text ? `Done: ${item.text}` : 'Done'"
-          class="w-5 h-5 rounded border-2 flex-shrink-0 flex items-center justify-center transition-colors"
+          class="check-box w-5 h-5 border-2"
           :class="item.isChecked
-            ? 'border-nord-frost bg-nord-frost'
-            : 'border-nord-ice dark:border-nord-slate hover:border-nord-frost dark:hover:border-nord-aurora'"
+            ? 'check-box-checked'
+            : 'hover:border-primary'"
           @click="toggle(idx)"
         >
-          <UiIcon v-if="item.isChecked" name="check" class="w-3 h-3 text-white" />
+          <UiIcon v-if="item.isChecked" name="check" class="w-3 h-3" />
         </button>
 
         <!-- Text input -->
@@ -43,8 +43,8 @@
           :maxlength="CONSTRAINTS.CHECKLIST_ITEM_MAX_LENGTH"
           class="flex-1 ml-1 bg-transparent text-sm outline-none transition-colors"
           :class="item.isChecked
-            ? 'text-nord-slate dark:text-nord-frost line-through placeholder-nord-slate'
-            : 'text-nord-obsidian dark:text-nord-ice placeholder-nord-slate dark:placeholder-nord-frost'"
+            ? 'text-secondary line-through'
+            : 'text-foreground'"
           @keydown.enter.prevent="addAfter(idx)"
           @keydown.backspace="onBackspace(idx, item, $event)"
           @input="setText(idx, ($event.target as HTMLInputElement).value)"
@@ -52,7 +52,7 @@
 
         <button
           type="button"
-          class="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 w-6 h-6 flex items-center justify-center text-nord-slate dark:text-nord-frost hover:text-nord-storm dark:hover:text-nord-snow"
+          class="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-coarse:opacity-100 w-6 h-6 flex items-center justify-center text-secondary hover:text-foreground"
           :aria-label="item.text ? `Remove ${item.text}` : 'Remove Item'"
           @click="removeItem(idx)"
         >
@@ -64,7 +64,7 @@
     <!-- Add item -->
     <button
       type="button"
-      class="flex items-center gap-2 text-sm text-nord-slate dark:text-nord-frost hover:text-nord-storm dark:hover:text-nord-ice w-full text-left py-0.5 pl-5"
+      class="flex items-center gap-2 text-sm text-secondary hover:text-foreground w-full text-left py-0.5 pl-5"
       @click="addItem"
     >
       <span class="w-5 h-5 flex items-center justify-center" aria-hidden="true">+</span>

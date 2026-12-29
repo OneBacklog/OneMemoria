@@ -2,22 +2,22 @@
   <div
     role="alertdialog"
     :aria-label="message"
-    class="absolute inset-0 bg-black/70 flex flex-col items-center justify-center gap-2 rounded"
+    class="absolute inset-0 bg-background/85 flex flex-col items-center justify-center gap-2 rounded"
     @click.stop
   >
-    <p class="text-white text-xs font-medium">{{ message }}</p>
+    <p class="text-foreground text-xs font-medium">{{ message }}</p>
     <div class="flex gap-2">
       <button
         ref="cancelButton"
         type="button"
-        class="px-3 py-1 text-xs bg-nord-slate text-nord-snow rounded-full hover:bg-nord-graphite transition-colors"
+        class="btn px-3 py-1 text-xs rounded-full bg-overlay text-foreground hover:bg-surface"
         @click.stop="emit('cancel')"
       >
         Cancel
       </button>
       <button
         type="button"
-        class="px-3 py-1 text-xs bg-nord-ember text-white rounded-full hover:bg-nord-ember/80 transition-colors"
+        class="btn btn-danger px-3 py-1 text-xs rounded-full"
         @click.stop="emit('confirm')"
       >
         {{ confirmLabel }}

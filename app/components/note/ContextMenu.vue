@@ -17,7 +17,7 @@
           ref="menuEl"
           role="menu"
           aria-label="Note actions"
-          class="fixed z-50 min-w-[180px] bg-white dark:bg-nord-obsidian border border-nord-ice dark:border-nord-graphite rounded-xl shadow-xl py-1 origin-top-left"
+          class="fixed z-50 min-w-[180px] bg-overlay border rounded-xl shadow-xl py-1 origin-top-left"
           :style="{ top: `${y}px`, left: `${x}px` }"
           @click.stop
           @keydown="onMenuKeydown"
@@ -34,12 +34,12 @@
             <UiIcon name="tag" class="ctx-icon" />
             Set Labels
           </button>
-          <div class="my-1 border-t border-nord-ice dark:border-nord-graphite" role="separator" />
+          <div class="my-1 border-t" role="separator" />
           <button type="button" role="menuitem" class="ctx-item" @click="select(() => emit('archive'))">
             <UiIcon name="archive" class="ctx-icon" />
             Archive
           </button>
-          <button type="button" role="menuitem" class="ctx-item text-nord-ember dark:text-nord-ember" @click="select(() => emit('trash'))">
+          <button type="button" role="menuitem" class="ctx-item ctx-danger" @click="select(() => emit('trash'))">
             <UiIcon name="trash" class="ctx-icon" />
             Trash
           </button>
@@ -84,18 +84,27 @@ const select = (action: () => void) => {
   close()
 }
 
-const open = (event: MouseEvent) => {
+// Opens down and to the right of (left, top); without enough room it flips to end at (right, bottom)
+const show = (left: number, top: number, right = left, bottom = top) => {
   returnFocusTo = document.activeElement as HTMLElement | null
-  x.value = event.clientX
-  y.value = event.clientY
+  x.value = left
+  y.value = top
   visible.value = true
   nextTick(() => {
     const menuW = menuEl.value?.offsetWidth ?? 180
     const menuH = menuEl.value?.offsetHeight ?? 200
-    x.value = event.clientX + menuW > window.innerWidth ? event.clientX - menuW : event.clientX
-    y.value = event.clientY + menuH > window.innerHeight ? event.clientY - menuH : event.clientY
+    if (left + menuW > window.innerWidth) x.value = Math.max(0, right - menuW)
+    if (top + menuH > window.innerHeight) y.value = Math.max(0, bottom - menuH)
     menuItems()[0]?.focus()
   })
+}
+
+const open = (event: MouseEvent) => show(event.clientX, event.clientY)
+
+/** Opens next to a button; keyboard clicks have no pointer position to use */
+const openAt = (anchor: HTMLElement) => {
+  const { left, right, top, bottom } = anchor.getBoundingClientRect()
+  show(left, bottom + 4, right, top - 4)
 }
 
 // Arrow keys move between items; Tab closes the menu like a native one
@@ -114,18 +123,21 @@ const onMenuKeydown = (e: KeyboardEvent) => {
 useEscapeKey(close, visible)
 onUnmounted(() => { visible.value = false })
 
-defineExpose({ open })
+defineExpose({ open, openAt })
 </script>
 
 <style scoped>
 @reference "../../assets/css/main.css";
 
 .ctx-item {
-  @apply w-full flex items-center gap-3 px-4 py-2 text-sm text-nord-storm dark:text-nord-ice
-    hover:bg-nord-snow dark:hover:bg-nord-graphite focus-visible:bg-nord-snow dark:focus-visible:bg-nord-graphite
-    outline-none transition-colors cursor-pointer text-left;
+  @apply w-full flex items-center gap-3 px-4 py-2 text-sm text-foreground
+    hover:bg-foreground/8 focus-visible:bg-foreground/8 -outline-offset-2 transition-colors cursor-pointer text-left;
 }
 .ctx-icon {
-  @apply w-4 h-4 flex-shrink-0 text-nord-slate dark:text-nord-frost;
+  @apply w-4 h-4 flex-shrink-0 text-secondary;
+}
+.ctx-danger,
+.ctx-danger .ctx-icon {
+  @apply text-danger;
 }
 </style>
