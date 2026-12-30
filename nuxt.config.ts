@@ -41,7 +41,7 @@ export default defineNuxtConfig({
       short_name: 'OneMemoria',
       description: 'Personal Note-Taking App',
       theme_color: '#3b4252',
-      background_color: '#2e3440',
+      background_color: '#3b4252',
       display: 'standalone',
       start_url: '/',
       orientation: 'portrait',
